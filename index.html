@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aushdhi Viraat Ayurveda AI</title>
+<style>
+:root{--g:#176b45;--g2:#eaf5ee;--gold:#c6a24a;--ink:#183329;--muted:#68776f}
+*{box-sizing:border-box}body{margin:0;background:#f3f7f4;color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:440px;min-height:100vh;margin:auto;background:#fff;box-shadow:0 0 30px #173b2414;padding-bottom:78px}
+header{background:linear-gradient(135deg,#145b3c,#218456);color:#fff;padding:22px 18px 24px;border-radius:0 0 24px 24px}
+.brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d6eadc}.brand b{color:#f4d98d}
+h1{font-size:23px;margin:8px 0 4px}.sub{font-size:13px;color:#e3f0e7}
+main{padding:18px}.hello{font-size:18px;font-weight:700;margin-bottom:4px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.tile{border:1px solid #e3ece5;border-radius:16px;padding:15px;background:#fff;min-height:110px;cursor:pointer;text-align:left;color:var(--ink)}
+.tile:active{transform:scale(.98)}.ico{font-size:24px}.tile strong{display:block;margin:8px 0 3px}.tile small{color:var(--muted)}
+.panel{background:var(--g2);border-radius:18px;padding:16px;margin:16px 0}
+.panel h3{margin:0 0 7px}.pill{display:inline-block;background:#fff;border:1px solid #d9e8dc;border-radius:30px;padding:7px 11px;font-size:12px;margin:5px 4px 0 0}
+button{border:0;border-radius:12px;background:var(--g);color:#fff;padding:12px 15px;font-weight:650;cursor:pointer}
+.secondary{background:#fff;color:var(--g);border:1px solid #b8d5c2}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(440px,100%);display:flex;justify-content:space-around;background:#fff;border-top:1px solid #e4ece6;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:#50665a;padding:7px;font-size:12px}
+nav button.active{color:var(--g);background:var(--g2)}
+.page{display:none}.page.active{display:block}
+.chatbox{border:1px solid #e1ebe3;border-radius:16px;padding:12px;margin-top:12px;min-height:180px}
+.msg{background:var(--g2);padding:10px 12px;border-radius:12px;margin:8px 0;font-size:14px}
+input,select{width:100%;padding:12px;border:1px solid #d6e3d9;border-radius:12px;margin:7px 0 12px;font:inherit}
+.price{font-size:30px;font-weight:800;color:var(--g)}footer{text-align:center;color:#829087;font-size:11px;padding:20px}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#176b45"><link rel="apple-touch-icon" href="icon-192.png"></head>
+<body>
+<div class="app">
+<header><div class="brand"><b>✦</b> Aushdhi Viraat Ayurveda</div><h1>आपकी सेहत, आपकी AI साथी</h1><div class="sub">AI Health Assistant · हिंदी और English</div></header>
+<main>
+<section id="home" class="page active">
+<div class="hello">नमस्ते! 👋</div><div class="muted">आज आप अपनी सेहत के लिए क्या करना चाहेंगे?</div>
+<div class="grid">
+<button class="tile" onclick="show('chat')"><span class="ico">💬</span><strong>AI Health Chat</strong><small>सेहत से जुड़े सवाल पूछें</small></button>
+<button class="tile" onclick="show('diet')"><span class="ico">🥗</span><strong>Diet Planner</strong><small>खाने का दैनिक प्लान</small></button>
+<button class="tile" onclick="show('fitness')"><span class="ico">🏃</span><strong>Fitness</strong><small>व्यायाम और फिटनेस</small></button>
+<button class="tile" onclick="show('ayurveda')"><span class="ico">🌿</span><strong>Ayurveda Guide</strong><small>आयुर्वेद की सामान्य जानकारी</small></button>
+<button class="tile" onclick="show('women')"><span class="ico">🌸</span><strong>Women Wellness</strong><small>महिला स्वास्थ्य जानकारी</small></button>
+<button class="tile" onclick="show('profile')"><span class="ico">👤</span><strong>Health Profile</strong><small>अपनी जानकारी जोड़ें</small></button>
+</div>
+<div class="panel"><h3>Premium सदस्यता</h3><div class="price">₹3 <span style="font-size:14px;font-weight:500">/ 3 दिन ट्रायल</span></div><p class="muted">ट्रायल के बाद ₹99 प्रति माह। भुगतान से पहले कीमत और नवीनीकरण की शर्तें साफ दिखाई जाएँगी।</p><button onclick="show('premium')">प्लान देखें</button></div>
+<div class="muted">महत्वपूर्ण: यह ऐप डॉक्टर की सलाह, जांच या इलाज का विकल्प नहीं है।</div>
+</section>
+<section id="chat" class="page"><h2>💬 AI Health Chat</h2><p class="muted">स्वास्थ्य से जुड़ा सामान्य सवाल लिखें। यह डेमो अभी AI सर्वर से जुड़ा नहीं है।</p><div class="chatbox" id="chatlog"><div class="msg">नमस्ते! मैं आपकी सामान्य स्वास्थ्य जानकारी समझने में मदद कर सकता/सकती हूँ।</div></div><input id="question" placeholder="अपना सवाल लिखें…"><button onclick="send()">भेजें</button> <button class="secondary" onclick="alert('Voice feature को वास्तविक ऐप में जोड़ना बाकी है।')">🎙️ Voice</button></section>
+<section id="diet" class="page"><h2>🥗 Diet Planner</h2><p class="muted">अपनी पसंद और लक्ष्य के अनुसार डाइट प्लान की सुविधा।</p><label>आपका लक्ष्य</label><select><option>स्वस्थ रहना</option><option>वजन कम करना</option><option>वजन बढ़ाना</option></select><label>खाने की पसंद</label><select><option>शाकाहारी</option><option>मांसाहारी</option></select><button onclick="alert('डेमो: वास्तविक AI diet planning अभी जोड़ना बाकी है।')">प्लान बनाएँ</button></section>
+<section id="fitness" class="page"><h2>🏃 Fitness</h2><p>शुरुआती स्तर के व्यायाम, चलना, स्ट्रेचिंग और सुरक्षित फिटनेस रूटीन।</p><div class="panel">व्यायाम अपनी क्षमता के अनुसार करें। दर्द, चक्कर या सांस की तकलीफ होने पर रुकें।</div></section>
+<section id="ayurveda" class="page"><h2>🌿 Ayurveda Guide</h2><p>आयुर्वेद और घरेलू देखभाल से जुड़ी सामान्य शैक्षिक जानकारी।</p><div class="panel">किसी बीमारी के इलाज या दवा के लिए योग्य डॉक्टर/आयुर्वेद चिकित्सक से सलाह लें।</div></section>
+<section id="women" class="page"><h2>🌸 Women Wellness</h2><p>महिला स्वास्थ्य, पोषण, मासिक धर्म और सामान्य wellness जानकारी।</p><div class="panel">व्यक्तिगत लक्षणों या गर्भावस्था संबंधी सवालों के लिए चिकित्सकीय सलाह जरूरी है।</div></section>
+<section id="profile" class="page"><h2>👤 Health Profile</h2><label>उम्र</label><input type="number" placeholder="उम्र"><label>लक्ष्य</label><select><option>सामान्य स्वास्थ्य</option><option>वजन कम करना</option><option>वजन बढ़ाना</option><option>फिटनेस</option></select><button onclick="alert('डेमो में जानकारी सेव नहीं होती।')">सेव करें</button></section>
+<section id="premium" class="page"><h2>Premium Plan</h2><div class="panel"><div class="price">₹3</div><b>3 दिन का ट्रायल</b><p class="muted">इसके बाद ₹99 प्रति माह। भुगतान और auto-renewal की शर्तें यूज़र की स्पष्ट सहमति के बाद ही लागू होंगी।</p><button onclick="alert('अभी भुगतान प्रणाली जोड़ी नहीं गई है।')">ट्रायल शुरू करें</button></div></section>
+</main>
+<nav><button class="active" onclick="show('home',this)">⌂<br>Home</button><button onclick="show('chat',this)">💬<br>Chat</button><button onclick="show('diet',this)">🥗<br>Diet</button><button onclick="show('fitness',this)">🏃<br>Fitness</button><button onclick="show('profile',this)">👤<br>Profile</button></nav>
+<footer>© Aushdhi Viraat Ayurveda Private Limited · Demo prototype</footer>
+</div>
+<script>
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+async function send(){
+ let i=document.getElementById('question'),v=i.value.trim(); if(!v)return;
+ let log=document.getElementById('chatlog');
+ const user=document.createElement('div'); user.className='msg'; user.textContent='आप: '+v; log.appendChild(user);
+ i.value=''; const pending=document.createElement('div'); pending.className='msg'; pending.textContent='जवाब तैयार हो रहा है…'; log.appendChild(pending);
+ try {
+   const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:v})});
+   const data=await r.json(); if(!r.ok) throw new Error(data.error||'अभी जवाब नहीं मिल पाया।');
+   pending.textContent=data.reply;
+ } catch(e) { pending.textContent='AI सेवा अभी कनेक्ट नहीं है: '+e.message+' कृपया सर्वर/API सेटअप जाँचें।'; }
+}
+</script>
+</body></html>
