@@ -34,7 +34,7 @@ app.post("/api/chat", async (req, res) => {
     const message = typeof req.body?.message === "string" ? req.body.message.trim() : "";
     if (!message) return res.status(400).json({ error: "कृपया अपना सवाल लिखें।" });
     if (message.length > 4000) return res.status(413).json({ error: "सवाल 4000 अक्षरों से छोटा रखें।" });
-    if (!client) return res.status(503).json({ error: "सर्वर पर OPENAI_API_KEY सेट नहीं है।" });
+    if (!client) return res.json({ reply: "नमस्ते! यह Aushdhi Viraat Ayurveda Demo Chat है। मैं सामान्य स्वास्थ्य, डाइट और फिटनेस की जानकारी देने में मदद कर सकता/सकती हूँ। अपना सवाल पूछिए।" });
 
     const response = await client.responses.create({
       model,
