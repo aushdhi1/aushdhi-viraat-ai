@@ -69,7 +69,7 @@ app.post("/api/chat", async (req, res) => {
             role: "user",
             parts: [{ text: message }]
           }],
-          generationConfig: { maxOutputTokens: 700 }
+          generationConfig: { maxOutputTokens: 2500 }
         })
       }
     );
