@@ -34,8 +34,8 @@ app.post("/api/chat", async (req, res) => {
     const message = typeof req.body?.message === "string" ? req.body.message.trim() : "";
     if (!message) return res.status(400).json({ error: "कृपया अपना सवाल लिखें।" });
     if (message.length > 4000) return res.status(413).json({ error: "सवाल 4000 अक्षरों से छोटा रखें।" });
-    return res.json({ reply: "नमस्ते! यह Aushdhi Viraat Ayurveda Demo Chat है। मैं सामान्य स्वास्थ्य, डाइट और फिटनेस की जानकारी देने में मदद कर सकता/सकती हूँ। अपना सवाल पूछिए।" });
-
+    
+const q = message.toLowerCase(); const reply = q.includes("diet") || q.includes("डाइट") || q.includes("खाना") ? "स्वस्थ डाइट के लिए दाल, हरी सब्जियां, फल, साबुत अनाज और पर्याप्त पानी लें। अपनी जरूरत के अनुसार भोजन चुनें।" : q.includes("fitness") || q.includes("exercise") || q.includes("व्यायाम") ? "फिटनेस के लिए रोज अपनी क्षमता के अनुसार पैदल चलें, हल्की स्ट्रेचिंग और नियमित व्यायाम करें।" : q.includes("ayurveda") || q.includes("आयुर्वेद") ? "आयुर्वेद में संतुलित आहार और दिनचर्या पर जोर दिया जाता है। किसी औषधि का सेवन विशेषज्ञ की सलाह से करें।" : q.includes("women") || q.includes("महिला") ? "महिला स्वास्थ्य के लिए संतुलित भोजन, पर्याप्त नींद और नियमित स्वास्थ्य जांच जरूरी है।" : "नमस्ते! मैं Aushdhi Viraat Ayurveda Demo Assistant हूँ। आप Diet, Fitness, Ayurveda या Women Wellness के बारे में पूछ सकते हैं।"; return res.json({ reply });
     const response = await client.responses.create({
       model,
       instructions: healthInstructions,
