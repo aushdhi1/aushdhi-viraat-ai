@@ -49,7 +49,7 @@ app.post("/api/chat", async (req, res) => {
 });
 
 app.use(express.static("public"));
-app.get("*", (_req, res) => res.sendFile(process.cwd() + "/public/index.html"));
+app.get("/{*splat}", (_req, res) => res.sendFile(process.cwd() + "/public/index.html"));
 
 const port = Number(process.env.PORT || 3000);
 app.listen(port, () => console.log(`Aushdhi Viraat AI server listening on ${port}`));
