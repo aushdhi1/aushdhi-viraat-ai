@@ -47,7 +47,23 @@ input,select{width:100%;padding:12px;border:1px solid #d6e3d9;border-radius:12px
 <div class="muted">महत्वपूर्ण: यह ऐप डॉक्टर की सलाह, जांच या इलाज का विकल्प नहीं है।</div>
 </section>
 <section id="chat" class="page"><h2>💬 AI Health Chat</h2><p class="muted">स्वास्थ्य से जुड़ा सामान्य सवाल लिखें। यह डेमो अभी AI सर्वर से जुड़ा नहीं है।</p><div class="chatbox" id="chatlog"><div class="msg">नमस्ते! मैं आपकी सामान्य स्वास्थ्य जानकारी समझने में मदद कर सकता/सकती हूँ।</div></div><input id="question" placeholder="अपना सवाल लिखें…"><button onclick="send()">भेजें</button> <button class="secondary" onclick="alert('Voice feature को वास्तविक ऐप में जोड़ना बाकी है।')">🎙️ Voice</button></section>
-<section id="diet" class="page"><h2>🥗 Diet Planner</h2><p class="muted">अपनी पसंद और लक्ष्य के अनुसार डाइट प्लान की सुविधा।</p><label>आपका लक्ष्य</label><select><option>स्वस्थ रहना</option><option>वजन कम करना</option><option>वजन बढ़ाना</option></select><label>खाने की पसंद</label><select><option>शाकाहारी</option><option>मांसाहारी</option></select><button onclick="alert('डेमो: वास्तविक AI diet planning अभी जोड़ना बाकी है।')">प्लान बनाएँ</button></section>
+<section id="diet" class="page">
+<h2>🥗 Diet Planner</h2>
+<p class="muted">Gemini AI से अपना डाइट प्लान बनाएँ।</p>
+<label>आपका लक्ष्य</label>
+<select id="dietGoal">
+<option>स्वस्थ रहना</option>
+<option>वजन कम करना</option>
+<option>वजन बढ़ाना</option>
+</select>
+<label>खाने की पसंद</label>
+<select id="dietFood">
+<option>शाकाहारी</option>
+<option>मांसाहारी</option>
+</select>
+<button onclick="sendDietPlan()">प्लान बनाएँ</button>
+<div id="dietResult" class="panel"></div>
+</section>
 <section id="fitness" class="page"><h2>🏃 Fitness</h2><p>शुरुआती स्तर के व्यायाम, चलना, स्ट्रेचिंग और सुरक्षित फिटनेस रूटीन।</p><div class="panel">व्यायाम अपनी क्षमता के अनुसार करें। दर्द, चक्कर या सांस की तकलीफ होने पर रुकें।</div></section>
 <section id="ayurveda" class="page"><h2>🌿 Ayurveda Guide</h2><p>आयुर्वेद और घरेलू देखभाल से जुड़ी सामान्य शैक्षिक जानकारी।</p><div class="panel">किसी बीमारी के इलाज या दवा के लिए योग्य डॉक्टर/आयुर्वेद चिकित्सक से सलाह लें।</div></section>
 <section id="women" class="page"><h2>🌸 Women Wellness</h2><p>महिला स्वास्थ्य, पोषण, मासिक धर्म और सामान्य wellness जानकारी।</p><div class="panel">व्यक्तिगत लक्षणों या गर्भावस्था संबंधी सवालों के लिए चिकित्सकीय सलाह जरूरी है।</div></section>
@@ -70,6 +86,29 @@ async function send(){
    const data=await r.json(); if(!r.ok) throw new Error(data.error||'अभी जवाब नहीं मिल पाया।');
    pending.textContent=data.reply;
  } catch(e) { pending.textContent='AI सेवा अभी कनेक्ट नहीं है: '+e.message+' कृपया सर्वर/API सेटअप जाँचें।'; }
+}
+async function sendDietPlan() {
+  const goal = document.getElementById('dietGoal').value;
+  const food = document.getElementById('dietFood').value;
+  const result = document.getElementById('dietResult');
+
+  result.textContent = 'आपका डाइट प्लान बनाया जा रहा है...';
+
+  try {
+    const r = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        message: 'मेरा लक्ष्य ' + goal + ' है। मेरी भोजन पसंद ' + food + ' है। एक सामान्य और सुरक्षित भारतीय डाइट प्लान हिंदी में बताइए।'
+      })
+    });
+
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'AI सेवा उपलब्ध नहीं है');
+    result.textContent = data.reply;
+  } catch (e) {
+    result.textContent = 'अभी डाइट प्लान नहीं बन पाया: ' + e.message;
+  }
 }
 </script>
 </body></html>
